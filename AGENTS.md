@@ -79,12 +79,14 @@ Devfile.yaml                dev CLI commands
 |---|---|
 | `dev run -- <args>` | `go run .` with arguments |
 | `dev build` | `bin/dbdiagram` for this machine, version from `git describe` |
-| `dev release` | `scripts/release.sh`: darwin/linux/windows × amd64/arm64 into `dist/` (+ tarballs, `SHA256SUMS`); `VERSION=v0.1.0 dev release` to name it. **Never uploads anything.** |
+| `dev dist` | `scripts/release.sh`: darwin/linux/windows × amd64/arm64 into `dist/` (+ tarballs, `SHA256SUMS`); `VERSION=v0.1.0 dev dist` to name it. **Never uploads anything.** |
 | `dev test` | unit tests, then the integration suite |
 | `dev test-unit` | `go test ./...` (no Docker) |
 | `dev test-integration` | `go test -tags=integration -count=1 -p 1 -timeout 20m -v ./...` |
 | `dev fmt` / `dev vet` / `dev check` | gofmt; vet of the plain **and** integration builds; both + unit tests |
 | `dev tidy` | `GOTOOLCHAIN=local go mod tidy` (then `scripts/third_party_notices.sh` if the graph changed) |
+
+`dev dist` was called `dev release` until APL-813: dev ≥ 1.30.2 reserves `release` for its own `dev release patch|minor|major` (tag and push) and skips a Devfile command with that name. Tagging stays Aiden's manual step.
 
 Prerequisites:
 - Go 1.25.
@@ -316,7 +318,7 @@ Not a deployed service. Distribution:
   `DBDIAGRAM_TOKEN`. Never run it on `pull_request_target` with a PR-head checkout (the PR's
   settings.json and files would be pushed with the base repo's token). No workflow files are
   shipped to other repos.
-- **Binaries**: `dev release` builds six statically linked targets locally, each archive with
+- **Binaries**: `dev dist` builds six statically linked targets locally, each archive with
   `LICENSE`, `NOTICE` and `THIRD_PARTY_NOTICES` (the build fails if the notices are stale). Publishing a GitHub
   release or tag is Aiden's manual step; there is no goreleaser config and nothing here pushes.
 - `go install github.com/aidenappl/dbdiagram-cli@vX` installs it as `dbdiagram-cli`

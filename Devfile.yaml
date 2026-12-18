@@ -7,7 +7,10 @@ commands:
       description: Build ./bin/dbdiagram for this machine (version from git describe)
       run: CGO_ENABLED=0 go build -trimpath -ldflags="-w -s -X main.version=$(git describe --tags --always --dirty 2>/dev/null || echo dev)" -o bin/dbdiagram .
       syncAfter: false
-    - name: release
+    # Not `release`: dev >= 1.30.2 reserves that name for its own confirming
+    # `dev release patch|minor|major` (tag + push) and skips a Devfile
+    # command called `release` (APL-813). This only builds dist/.
+    - name: dist
       description: Cross-compile darwin/linux/windows × amd64/arm64 into dist/ with checksums (local only — nothing is published)
       run: scripts/release.sh
       syncAfter: false

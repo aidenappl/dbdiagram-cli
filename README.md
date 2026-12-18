@@ -77,7 +77,7 @@ man-in-the-middle and warns each time. `--tls disable` is plaintext, for trusted
 |---|---|
 | `dev run -- <args>` | Run the CLI from source |
 | `dev build` | Build `bin/dbdiagram` |
-| `dev release` | Cross-compile darwin/linux/windows × amd64/arm64 into `dist/` (local only) |
+| `dev dist` | Cross-compile darwin/linux/windows × amd64/arm64 into `dist/` (local only) |
 | `dev test` | Unit tests, then the integration suite (Docker) |
 | `dev test-unit` | Unit tests only |
 | `dev test-integration` | MariaDB 11.4 / Postgres 16 inspection + end-to-end against the real API |
@@ -133,7 +133,7 @@ The `inspect` input is split on whitespace only — no quoting or variable expan
 
 The action builds the CLI from its own checkout, so the binary matches the ref you pin; it pins
 `actions/setup-go` by commit SHA and masks the token. Release
-binaries are built locally with `dev release` and published by hand.
+binaries are built locally with `dev dist` and published by hand.
 
 ## Contributing & further reading
 
